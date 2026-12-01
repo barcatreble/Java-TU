@@ -1,6 +1,10 @@
 import java.util.Scanner;
 
 class Main {
+    /*
+    Функцията описва логиката за намиране на дълбочината на първия възел с дадена стойност в двоично дърво.
+    Ако възелът не съществува се връща -1.
+    */
     static int findDepth(Node root, int target){
         if(root == null){ return -1; }
 
@@ -21,18 +25,22 @@ class Main {
 
     public static void main(String[] args) {
         //Пример с дървото от условието
-        Node root = new Node(1);
-        root.left = new Node(7);
-        root.right = new Node(9);
-
-        root.left.left = new Node(2);
-        root.left.right = new Node(6);
-
-        root.left.right.left = new Node(5);
-        root.left.right.right= new Node(11);
-
-        root.right.right = new Node(9);
-        root.right.right.left = new Node(5);
+        Node root = new Node(1,
+                new Node(7,
+                        new Node(2),
+                        new Node(6,
+                                new Node(5),
+                                new Node(11)
+                        )
+                ),
+                new Node(9,
+                        null,
+                        new Node(9,
+                                new Node(5),
+                                null
+                        )
+                )
+        );
 
         Scanner sc = new Scanner(System.in);
         System.out.print("Въведете стойността на търсения възел: ");
@@ -44,5 +52,7 @@ class Main {
         else{
             System.out.println("Няма намерен възел със стойност " + target);
         }
+
+        sc.close();
     }
 }
